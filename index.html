@@ -187,11 +187,15 @@ html[data-color-theme="blackMono"] .text-red-500 {
 
 <style>
 #bankHoursContent{--bh-card:#fff;--bh-muted:#60646c;--bh-track:#e5e7eb;--bh-50:#2563eb;--bh-100:#946200;--bh-inner:#f3f4f6;color:inherit}.dark #bankHoursContent{--bh-card:#141414;--bh-muted:#aaa;--bh-track:#292929;--bh-50:#60a5fa;--bh-100:#fbbf24;--bh-inner:#1b1b1b}.dark[data-color-theme="blackMono"] #bankHoursContent{--bh-50:#ddd;--bh-100:#aaa}#bankHoursContent .bh-card{background:var(--bh-card);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}#bh-body,#bh-result,#bh-form:not(:empty){display:grid;gap:12px}#bankHoursContent .bh-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#bankHoursContent .bh-center{text-align:center;align-items:center;padding:24px}#bankHoursContent .bh-total{font-size:40px;line-height:1.2;font-weight:750}#bankHoursContent .bh-value{font-size:26px;line-height:1.2}#bankHoursContent .bh-muted,#bankHoursContent small{color:var(--bh-muted);font-size:12px}#bankHoursContent .bh-label{font-size:13px;font-weight:600}#bankHoursContent .bh-50{color:var(--bh-50)}#bankHoursContent .bh-100{color:var(--bh-100)}#bankHoursContent .bh-track{height:4px;background:var(--bh-track);border-radius:8px;overflow:hidden}#bankHoursContent .bh-fill{height:100%;background:currentColor;border-radius:8px}#bankHoursContent .bh-row{display:flex;justify-content:space-between;gap:8px;align-items:center}#bankHoursContent .bh-month{width:100%;text-align:left}#bankHoursContent h3{font-weight:700;font-size:17px;text-transform:capitalize}#bankHoursContent .bh-tabs{display:flex;background:var(--bh-track);padding:4px;border-radius:16px;gap:4px}#bankHoursContent .bh-tabs button{flex:1;padding:10px;border-radius:12px}#bankHoursContent .bh-tabs button[aria-pressed=true]{background:var(--bh-card);font-weight:700}#bankHoursContent .bh-button,#bankHoursContent .bh-secondary{padding:12px;border-radius:13px;font-weight:600;width:100%}#bankHoursContent .bh-button{background:var(--amt-accent,#ddd);color:#111}#bankHoursContent .bh-secondary{background:var(--bh-inner)}#bankHoursContent label{display:grid;gap:5px;font-size:13px;min-width:0}#bankHoursContent input,#bankHoursContent select{width:100%;min-width:0;padding:10px;border-radius:12px;background:var(--bh-inner);border:1px solid var(--bh-track);font-size:16px;color:inherit}#bankHoursContent .bh-inner{background:var(--bh-inner);border-radius:14px;padding:12px;display:grid;gap:10px}
-</style></head>
+</style><style>
+#amtToday{transition:opacity .2s;min-width:48px}.amt-today-hidden{opacity:0;visibility:hidden;pointer-events:none}#currentPeriodLabel{cursor:pointer}#currentPeriodLabel:after{content:' ⌄'} .amt-swipe-viewport{position:relative;overflow:hidden;touch-action:pan-y}.amt-neighbor{position:absolute;top:0;width:100%;pointer-events:none}.amt-day{min-width:0}.amt-empty{min-width:0}#monthView[data-density=compact] .amt-day{min-height:60px;padding:3px}#monthView[data-density=large] .amt-day{min-height:100px}#monthView[data-today=number] .amt-current-day>div:first-child>span{background:#fff;color:#111!important;border-radius:50%;padding:2px 5px}#monthView[data-today=dot] .amt-current-day>div:first-child>span:after{content:' •';color:#fff}.amt-extra-rate{font-size:9px;line-height:1.1;overflow-wrap:anywhere}.amt-rate-50{color:#101010;background:#fff;border-radius:3px;padding:0 2px}.amt-rate-100{color:#fff;background:#b91c1c;border-radius:3px;padding:0 2px}.amt-legend-toggle{font-size:12px;margin-top:12px;font-weight:600}#amtLegend[hidden]{display:none!important}.amt-pref-panel{border:1px solid #8885;border-radius:16px;padding:16px;display:grid;gap:12px}.amt-pref-panel h3{font-weight:700}.amt-pref-panel p{font-size:12px;opacity:.75}.amt-pref-panel label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;border-bottom:1px solid #8883;padding-bottom:8px}.amt-pref-panel select,.amt-period-dialog select{background:transparent;border:1px solid #8887;border-radius:8px;padding:7px;max-width:55%}.amt-pref-panel option,.amt-period-dialog option{color:#111;background:#fff}.amt-pref-panel button,.amt-period-dialog button{border:1px solid #8887;border-radius:8px;padding:8px}.amt-preview{text-align:center}.amt-period-dialog{margin:auto;padding:20px;border-radius:20px;background:#f8f5ed;color:#222;max-width:90vw}.dark .amt-period-dialog{background:#171717;color:white}.amt-period-dialog::backdrop{background:#0008}.amt-period-dialog>*{margin:5px}#amtDrawer{position:fixed;inset:0;z-index:9000;visibility:hidden;pointer-events:none}#amtDrawer.open{visibility:visible;pointer-events:auto}#amtDrawer .amt-shade{position:absolute;inset:0;background:#0009;opacity:0;transition:opacity .25s}#amtDrawer.open .amt-shade{opacity:1}#amtDrawer aside{position:absolute;inset:0 auto 0 0;width:min(85vw,360px);background:#f8f5ed;color:#222;transform:translateX(-100%);transition:transform .3s ease;overflow:auto;padding: max(20px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}.dark #amtDrawer aside{background:#171717;color:white}#amtDrawer.open aside{transform:translateX(0)}#amtDrawer button,#amtDrawer summary{padding:10px;text-align:left;font-size:14px;cursor:pointer}#amtDrawer details button{display:block;width:100%;padding-left:22px;font-size:13px}#amtDrawer details{border-bottom:1px solid #8884}#amtDrawer small{opacity:.6;text-align:center;margin-top:12px}.amt-menu-head{display:flex;justify-content:space-between;align-items:center}@media(prefers-reduced-motion:reduce){#amtDrawer aside,#amtDrawer .amt-shade,#amtToday{transition:none}}
+</style>
+
+</head>
 <body class="bg-[#EEE8DC] dark:bg-[#171613] text-gray-800 dark:text-gray-100 min-h-screen transition-colors duration-300 pb-12">
 
 
-    <div id="amtSplash" role="status" aria-live="polite"><img src="./brasao-abertura.png" alt="AMT Eusébio"><div class="amt-spinner" aria-hidden="true"></div><span id="amtSplashStatus">Iniciando...</span></div>
+    <div id="amtSplash" role="status" aria-live="polite"><img src="./brasao-abertura.png" alt="AMT Eusébio"><div class="amt-spinner" aria-hidden="true"></div><span id="amtSplashStatus">Iniciando</span></div>
     <script>window.amtSplashStart=performance.now();</script>
     <section id="welcomeScreen" class="hidden" aria-label="Boas-vindas">
       <div class="welcome-art">
@@ -290,8 +294,8 @@ html[data-color-theme="blackMono"] .text-red-500 {
 
             <!-- Botões Rápidos e Seletor de Tema -->
             <div class="flex items-center gap-1 shrink-0 ml-auto">
-                <button id="btnConfig" onclick="openConfigModal()" class="p-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition" title="Configurações">
-                    <i class="fa-solid fa-gear text-lg"></i>
+                <button id="btnConfig" onclick="amtMenu(true)" class="p-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition" title="Configurações">
+                    <i class="fa-solid fa-bars text-lg"></i>
                 </button>
                 <button id="btnThemeToggle" onclick="toggleThemeMenu()" class="p-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 text-amber-500 dark:text-amber-400 hover:bg-gray-200 dark:hover:bg-gray-700 transition" title="Alternar Tema">
                     <i class="fa-solid fa-moon text-lg dark:hidden"></i>
@@ -317,16 +321,16 @@ html[data-color-theme="blackMono"] .text-red-500 {
 
             <!-- Navegação de Data (Mês/Ano) -->
             <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
-                <button onclick="navigateDate(-1)" class="p-2.5 rounded-xl bg-[#F8F5ED] dark:bg-[#211F1B] border border-gray-200 dark:border-gray-800 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                <button hidden onclick="navigateDate(-1)" class="p-2.5 rounded-xl bg-[#F8F5ED] dark:bg-[#211F1B] border border-gray-200 dark:border-gray-800 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
                     <i class="fa-solid fa-chevron-left text-sm"></i>
                 </button>
                 <span id="currentPeriodLabel" class="text-base font-bold min-w-[140px] text-center capitalize">
                     Outubro 2026
                 </span>
-                <button onclick="navigateDate(1)" class="p-2.5 rounded-xl bg-[#F8F5ED] dark:bg-[#211F1B] border border-gray-200 dark:border-gray-800 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                <button hidden onclick="navigateDate(1)" class="p-2.5 rounded-xl bg-[#F8F5ED] dark:bg-[#211F1B] border border-gray-200 dark:border-gray-800 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
                     <i class="fa-solid fa-chevron-right text-sm"></i>
                 </button>
-                <button onclick="goToToday()" class="px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 text-xs font-bold transition">
+                <button id="amtToday" onclick="goToToday()" class="px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 text-xs font-bold transition">
                     Hoje
                 </button>
             </div>
@@ -367,8 +371,7 @@ html[data-color-theme="blackMono"] .text-red-500 {
                     <span>Dia com hora extra</span>
                 </div>
                 <div class="flex items-center gap-1.5">
-                    <span class="w-3 h-3 rounded-full bg-orange-500 border border-orange-600"></span>
-                    <span>Troca (laranja escuro: trabalho; claro: folga)</span>
+                    <span class="w-3 h-3 rounded-full bg-orange-700"></span><span>Troca — Trabalho</span></div><div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-orange-200 border border-orange-300"></span><span>Troca — Folga</span>
                 </div>
                 <div class="flex items-center gap-1.5">
                     <span class="w-2.5 h-2.5 rounded-full bg-black border border-gray-500"></span>
@@ -546,7 +549,7 @@ html[data-color-theme="blackMono"] .text-red-500 {
               <div id="backupSettings" class="config-only-tools hidden border-t border-gray-200 dark:border-gray-700 pt-3 space-y-2">
                 <h4 class="font-semibold text-sm text-gray-800 dark:text-gray-200"><i class="fa-solid fa-database text-amber-600 mr-1"></i> Backup e restauração</h4>
                 <p class="text-xs text-gray-500 dark:text-gray-400">Exporte um único arquivo ZIP com escalas, configurações, banco de horas, pagamentos, temas e todos os contracheques em PDF. Guarde-o em local seguro; a restauração recupera esses dados neste dispositivo.</p>
-                <div class="flex flex-wrap gap-2"><button onclick="exportBackup()" class="px-3 py-2 rounded-lg bg-amber-500 text-black font-bold text-sm"><i class="fa-solid fa-download mr-1"></i> Exportar backup</button><span class="text-xs text-gray-500">Restauração corrigida R1 | Offline S5.5.1</span><div class="w-full space-y-2 text-xs"><button type="button" id="amtOfflineCheck" class="px-3 py-2 rounded-lg border border-gray-400">Verificar recursos offline</button> <button type="button" id="amtOfflineRepair" class="px-3 py-2 rounded-lg border border-gray-400">Recuperar recursos</button> <button type="button" id="amtOfflinePersist" class="px-3 py-2 rounded-lg border border-gray-400">Solicitar armazenamento persistente</button><p id="amtOfflineStatus" role="status" aria-live="polite"></p></div><label class="px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 cursor-pointer text-sm font-semibold"><i class="fa-solid fa-upload mr-1"></i> Restaurar backup<input id="backupFile" type="file" accept=".zip,application/zip,application/x-zip-compressed,application/json,.json" onchange="importBackup(event)" class="hidden"></label></div>
+                <div class="flex flex-wrap gap-2"><button onclick="exportBackup()" class="px-3 py-2 rounded-lg bg-amber-500 text-black font-bold text-sm"><i class="fa-solid fa-download mr-1"></i> Exportar backup</button><span class="text-xs text-gray-500">Restauração corrigida R1 | Offline S5.6</span><div class="w-full space-y-2 text-xs"><button type="button" id="amtOfflineCheck" class="px-3 py-2 rounded-lg border border-gray-400">Verificar recursos offline</button> <button type="button" id="amtOfflineRepair" class="px-3 py-2 rounded-lg border border-gray-400">Recuperar recursos</button> <button type="button" id="amtOfflinePersist" class="px-3 py-2 rounded-lg border border-gray-400">Solicitar armazenamento persistente</button><p id="amtOfflineStatus" role="status" aria-live="polite"></p></div><label class="px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 cursor-pointer text-sm font-semibold"><i class="fa-solid fa-upload mr-1"></i> Restaurar backup<input id="backupFile" type="file" accept=".zip,application/zip,application/x-zip-compressed,application/json,.json" onchange="importBackup(event)" class="hidden"></label></div>
               </div>
 
         </section>
@@ -666,27 +669,28 @@ html[data-color-theme="blackMono"] .text-red-500 {
                         <input type="checkbox" id="modalSwapCheck" onchange="toggleSwapInputs()" class="w-4 h-4 accent-amber-500 rounded">
                     </div>
                     <div id="modalSwapFields" class="hidden space-y-3 pt-1">
-                        <p class="text-[11px] text-gray-500">Escolha os dois agentes e as datas em que cada um vai trabalhar. Não é necessário que as datas sejam iguais à data selecionada no calendário.</p>
+                        <p class="text-[11px] text-gray-500">Informe quem efetivamente trabalhará em cada data. Use seu nome de guerra cadastrado para identificar seu trabalho e sua folga. As datas podem ser de meses diferentes.</p>
                         <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-2 items-end">
                             <div class="space-y-1">
-                                <label for="modalSwapAgentOne" class="block text-xs font-bold text-gray-700 dark:text-gray-200">Agente 1:</label>
-                                <input type="text" id="modalSwapAgentOne" placeholder="Nome do agente" class="w-full min-w-0 px-3 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-xs font-medium outline-none">
+                                <label for="modalSwapAgentOne" class="block text-xs font-bold text-gray-700 dark:text-gray-200">Quem trabalha na primeira data:</label>
+                                <input type="text" id="modalSwapAgentOne" oninput="updateSwapSummary()" onchange="updateSwapSummary()" placeholder="Nome do agente" class="w-full min-w-0 px-3 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-xs font-medium outline-none">
                             </div>
                             <div class="space-y-1">
-                                <label for="modalSwapDateOneInput" class="block text-xs font-bold text-gray-700 dark:text-gray-200">Data do plantão:</label>
-                                <input type="date" id="modalSwapDateOneInput" class="w-full min-w-0 px-2 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-xs font-medium outline-none">
+                                <label for="modalSwapDateOneInput" class="block text-xs font-bold text-gray-700 dark:text-gray-200">Data em que trabalha:</label>
+                                <input type="date" id="modalSwapDateOneInput" oninput="updateSwapSummary()" onchange="updateSwapSummary()" class="w-full min-w-0 px-2 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-xs font-medium outline-none">
                             </div>
                         </div>
                         <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-2 items-end">
                             <div class="space-y-1">
-                                <label for="modalSwapAgentTwo" class="block text-xs font-bold text-gray-700 dark:text-gray-200">Agente 2:</label>
-                                <input type="text" id="modalSwapAgentTwo" placeholder="Nome do agente" class="w-full min-w-0 px-3 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-xs font-medium outline-none">
+                                <label for="modalSwapAgentTwo" class="block text-xs font-bold text-gray-700 dark:text-gray-200">Quem trabalha na segunda data:</label>
+                                <input type="text" id="modalSwapAgentTwo" oninput="updateSwapSummary()" onchange="updateSwapSummary()" placeholder="Nome do agente" class="w-full min-w-0 px-3 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-xs font-medium outline-none">
                             </div>
                             <div class="space-y-1">
-                                <label for="modalSwapDateTwoInput" class="block text-xs font-bold text-gray-700 dark:text-gray-200">Data do plantão:</label>
-                                <input type="date" id="modalSwapDateTwoInput" class="w-full min-w-0 px-2 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-xs font-medium outline-none">
+                                <label for="modalSwapDateTwoInput" class="block text-xs font-bold text-gray-700 dark:text-gray-200">Data em que trabalha:</label>
+                                <input type="date" id="modalSwapDateTwoInput" oninput="updateSwapSummary()" onchange="updateSwapSummary()" class="w-full min-w-0 px-2 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-xs font-medium outline-none">
                             </div>
                         </div>
+                        <div id="swapSummary" aria-live="polite" class="rounded-xl border border-gray-300 dark:border-gray-700 p-3 text-xs space-y-1"></div>
                     </div>
                 </div>
 
@@ -1054,21 +1058,15 @@ html[data-color-theme="blackMono"] .text-red-500 {
         }
 
         function getSwapRole(targetDate) {
-            const key = formatDateKey(targetDate);
-            const swap = eventsData[key]?.swap;
-            if (!swap || !swap.active) return '';
-            if (swap.role === 'working_for' || swap.role === 'covered_by_agent') return swap.role;
-            // Compatibilidade com trocas antigas sem papel explícito: a primeira data é
-            // a data trabalhada pelo usuário; a segunda é o plantão coberto pelo colega.
-            if (swap.otherDate) return key < swap.otherDate ? 'working_for' : 'covered_by_agent';
-            return 'working_for';
+            const swap = eventsData[formatDateKey(targetDate)]?.swap;
+            if (!swap?.active) return '';
+            return isRegisteredAgent(swap.agent) ? 'working_for' : isRegisteredAgent(swap.agentTwo || eventsData[swap.otherDate]?.swap?.agent) ? 'covered_by_agent' : '';
         }
-
         function isDutyDay(targetDate) {
-            const key = formatDateKey(targetDate);
-            const event = eventsData[key] || {};
+            const event = eventsData[formatDateKey(targetDate)] || {};
             if (event.dayOff === true) return false;
-            if (getSwapRole(targetDate) === 'covered_by_agent') return false;
+            const role = getSwapRole(targetDate);
+            if (role) return role === 'working_for';
             return isScheduledDutyDay(targetDate);
         }
 
@@ -1077,28 +1075,17 @@ html[data-color-theme="blackMono"] .text-red-500 {
             return !!(event && event.dayOff !== true && event.extra && event.extra.type === 'shift');
         }
 
-        function isRegisteredAgent(agentName) {
-            // A troca conta para o contador quando o agente informado nela
-            // corresponde ao nome de guerra/nome cadastrado neste aplicativo.
-            // Ignora maiúsculas, acentos e espaços extras; aceita nome completo
-            // ou nome de guerra quando um contém o outro.
-            const normalizeAgentName = value => String(value || '')
-                .normalize('NFD')
-                .replace(/[\u0300-\u036f]/g, '')
-                .toLocaleLowerCase('pt-BR')
-                .replace(/\s+/g, ' ')
-                .trim();
-            const swapName = normalizeAgentName(agentName);
-            let registeredName = '';
-            try {
-                const profile = JSON.parse(amtStore.getItem('amt_agent_profile_v35') || 'null');
-                registeredName = normalizeAgentName(profile && profile.name);
-            } catch (error) {
-                registeredName = '';
-            }
-            return !!(swapName && registeredName &&
-                (swapName === registeredName || swapName.includes(registeredName) || registeredName.includes(swapName)));
+        function normalizeAgentName(value) {
+            return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').replace(/\s+/g, ' ').trim();
         }
+        function registeredAgentName() {
+            try { return JSON.parse(amtStore.getItem('amt_agent_profile_v35') || '{}')?.name || ''; } catch (_) { return ''; }
+        }
+        function isRegisteredAgent(name) {
+            const own = normalizeAgentName(registeredAgentName());
+            return !!own && normalizeAgentName(name) === own;
+        }
+        function swapDayLabel(swap) { return isRegisteredAgent(swap.agent) ? 'TRABALHO' : isRegisteredAgent(swap.agentTwo) ? 'FOLGA' : 'TROCA'; }
 
         function getWorkReason(targetDate) {
             const key = formatDateKey(targetDate);
@@ -1111,7 +1098,7 @@ html[data-color-theme="blackMono"] .text-red-500 {
             // informado na troca corresponde ao nome cadastrado neste aplicativo.
             // Se for outro agente, o contador procura a próxima obrigação válida.
             if (swap && swap.active) {
-                return isRegisteredAgent(swap.agent) ? 'swap' : '';
+                if (swapRole) return swapRole === 'working_for' ? 'swap' : '';
             }
             if (swapRole === 'covered_by_agent') return '';
             if (event.extra && event.extra.type === 'shift') return 'extra';
@@ -1138,6 +1125,7 @@ html[data-color-theme="blackMono"] .text-red-500 {
                 renderYearGrid();
             }
             calculateMonthlyStats();
+            amtApplyPrefs();
             if(typeof renderHolidayList==='function')renderHolidayList();
         }
 
@@ -1158,7 +1146,7 @@ html[data-color-theme="blackMono"] .text-red-500 {
 
         function navigateDate(offset) {
             if (currentView === 'month') {
-                currentDate.setMonth(currentDate.getMonth() + offset);
+                currentDate = new Date(currentDate.getFullYear(),currentDate.getMonth()+offset,1);
             } else {
                 currentDate.setFullYear(currentDate.getFullYear() + offset);
             }
@@ -1167,6 +1155,7 @@ html[data-color-theme="blackMono"] .text-red-500 {
 
         function goToToday() {
             currentDate = new Date();
+            jumpTargetDate = '';
             renderApp();
         }
 
@@ -1187,7 +1176,7 @@ html[data-color-theme="blackMono"] .text-red-500 {
             const year = currentDate.getFullYear();
             const month = currentDate.getMonth();
 
-            const firstDayIndex = new Date(year, month, 1).getDay();
+            const firstDayIndex = amtWeekIndex(new Date(year, month, 1));
             const totalDays = new Date(year, month + 1, 0).getDate();
 
             const prevMonthDays = new Date(year, month, 0).getDate();
@@ -1245,7 +1234,7 @@ html[data-color-theme="blackMono"] .text-red-500 {
                     // laranja suave no dia original em que ficará de folga.
                     bgClasses = isRegisteredAgent(data.swap.agent)
                         ? "bg-orange-700 text-white font-extrabold shadow-md hover:bg-orange-800 cursor-pointer ring-1 ring-orange-500"
-                        : "bg-orange-200 text-orange-950 font-bold shadow-sm hover:bg-orange-300 cursor-pointer ring-1 ring-orange-300";
+                        : swapDayLabel(data.swap) === "FOLGA" ? "bg-orange-200 text-orange-950 font-bold shadow-sm hover:bg-orange-300 cursor-pointer ring-1 ring-orange-300" : "bg-orange-400 text-gray-950 font-bold cursor-pointer";
                 } else if (hasExtraShiftDay) {
                     // Plantão extra de 24h: amarelo.
                     bgClasses = "bg-yellow-400 text-gray-950 font-extrabold shadow-md hover:bg-yellow-300 cursor-pointer ring-1 ring-yellow-500";
@@ -1257,27 +1246,27 @@ html[data-color-theme="blackMono"] .text-red-500 {
                 }
             }
 
-            if (dateKey === jumpTargetDate) {
+            if (dateKey === jumpTargetDate && !isToday) {
                 bgClasses += " ring-2 ring-amber-400 ring-offset-2 ring-offset-white dark:ring-offset-[#18181C]";
-            } else if (isToday) {
+            } else if (isToday && amtPrefs().today==='outline') {
                 bgClasses += " ring-2 ring-amber-400 ring-offset-2 ring-offset-white dark:ring-offset-[#18181C]";
             }
 
             cell.className = `min-h-[72px] sm:min-h-[85px] p-1.5 sm:p-2 rounded-xl flex flex-col justify-between transition border border-transparent select-none touch-manipulation ${bgClasses}`;
             cell.dataset.dateKey = dateKey;
+            if(isOtherMonth && !amtPrefs().adj){cell.className='amt-empty';cell.setAttribute('aria-hidden','true');return cell;}
+            cell.classList.add('amt-day');
             // Toque/clique simples abre imediatamente as configurações do dia.
             // Não exige pressionar por meio segundo.
             cell.addEventListener('contextmenu', e => e.preventDefault());
-            cell.onclick = () => openDayModal(dateObj, cell);
+            cell.onclick = () => {if(amtSuppressClick)return; jumpTargetDate=dateKey;amtTodayState();openDayModal(dateObj, cell);};
 
             // Trocas não exibem bolinhas. Horas extras e plantões extras de 24h
             // usam preto para 50% e vermelho para 100%.
             let badgesHtml = '';
             if (!isSwapDay && (hasExtraHours || hasExtraShiftDay)) {
                 const rate = String(data.extra.rate || '50');
-                const badgeColor = rate === '100' ? 'bg-red-600' : 'bg-black';
-                const badgeLabel = hasExtraShiftDay ? `Plantão extra 24h ${rate}%` : `Hora extra ${rate}%`;
-                badgesHtml = `<span class="w-2.5 h-2.5 rounded-full ${badgeColor} ${rate === '50' ? 'border border-gray-400' : ''}" title="${badgeLabel}" aria-label="${badgeLabel}"></span>`;
+                badgesHtml = '';
             }
 
             let attachIcon = '';
@@ -1290,9 +1279,9 @@ html[data-color-theme="blackMono"] .text-red-500 {
                 if (data.dayOff === true) {
                     statusLabel = 'Folga';
                 } else if (data.swap && data.swap.active) {
-                    statusLabel = data.swap.agent || 'TROCA';
+                    statusLabel = escapeHTML(data.swap.agent || 'TROCA');
                 } else if (hasExtraShiftDay) {
-                    statusLabel = 'EXTRA 24H';
+                    statusLabel = 'Plantão Extra';
                 } else if (hasExtraHours) {
                     statusLabel = 'HORA EXTRA';
                 } else if (onDuty) {
@@ -1302,21 +1291,26 @@ html[data-color-theme="blackMono"] .text-red-500 {
                 }
             }
 
+            const pref=amtPrefs();
+            if(pref.mode==='smart' && !isSwapDay && !hasExtraShiftDay)statusLabel='';
+            if(pref.mode==='minimal')statusLabel='';
+            if(isToday)cell.classList.add('amt-current-day');
             cell.innerHTML = `
                 <div class="flex items-center justify-between">
-                    <span class="text-xs sm:text-sm font-extrabold ${getHolidayForDate(dateObj)?'!text-red-600 dark:!text-red-400':''}" title="${getHolidayForDate(dateObj)?getHolidayForDate(dateObj).name:''}">${dateObj.getDate()}</span>
+                    <span class="text-xs sm:text-sm font-extrabold ${amtPrefs().holiday&&getHolidayForDate(dateObj)?'!text-red-600 dark:!text-red-400':''}" title="${getHolidayForDate(dateObj)?getHolidayForDate(dateObj).name:''}">${dateObj.getDate()}</span>
                     <div class="flex items-center gap-1">
-                        ${badgesHtml}
+                        ${pref.mode!=='minimal' && isSwapDay && !isOtherMonth && data.dayOff !== true ? '<span aria-label="Troca de plantão" title="Troca de plantão">⇄</span>' : badgesHtml}
                     </div>
                 </div>
                 
-                <div class="text-[10px] sm:text-[11px] font-medium leading-tight truncate">
+                <div class="text-[10px] sm:text-[11px] font-medium leading-tight break-words">
+                    ${pref.mode==='full' && isSwapDay && !isOtherMonth && data.dayOff !== true ? `<div class="font-bold text-[9px]">${swapDayLabel(data.swap)}</div>` : ''}
                     ${statusLabel}
                 </div>
 
                 <div class="flex items-center justify-between text-[9px] opacity-80 mt-1">
-                    <span>${hasExtra ? `+${data.extra.hours || 24}h` : ''}</span>
-                    <span>${attachIcon}</span>
+                    <span>${pref.mode!=='minimal' && hasExtra && !isOtherMonth ? `<span class="amt-extra-rate">${Number(data.extra.hours)||24}h <b class="amt-rate-${data.extra.rate==='100'?'100':'50'}">${data.extra.rate==='100'?'100':'50'}%</b></span>` : ''}</span>
+                    <span>${pref.mode!=='minimal'?attachIcon:''}</span>
                 </div>
             `;
 
@@ -1336,7 +1330,7 @@ html[data-color-theme="blackMono"] .text-red-500 {
                 const monthName = new Date(currentYear, monthIdx, 1).toLocaleDateString('pt-BR', { month: 'long' });
 
                 let daysGridHtml = '';
-                const firstDayIndex = new Date(currentYear, monthIdx, 1).getDay();
+                const firstDayIndex = amtWeekIndex(new Date(currentYear, monthIdx, 1));
                 const totalDays = new Date(currentYear, monthIdx + 1, 0).getDate();
 
                 for (let e = 0; e < firstDayIndex; e++) {
@@ -1350,14 +1344,14 @@ html[data-color-theme="blackMono"] .text-red-500 {
                     const hasExtraShiftYear = ev.extra && ev.extra.type === 'shift';
                     let bg = duty ? 'bg-blue-600 text-white font-bold' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400';
                     if (ev.dayOff === true) bg = 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400';
-                    if (ev.swap && ev.swap.active) bg = isRegisteredAgent(ev.swap.agent) ? 'bg-orange-700 text-white font-bold' : 'bg-orange-200 text-orange-950 font-bold';
+                    if (ev.dayOff !== true && ev.swap && ev.swap.active) bg = isRegisteredAgent(ev.swap.agent) ? 'bg-orange-700 text-white font-bold' : swapDayLabel(ev.swap) === 'FOLGA' ? 'bg-orange-200 text-orange-950 font-bold' : 'bg-orange-400 text-gray-950 font-bold';
                     else if (ev.dayOff !== true && hasExtraShiftYear) bg = 'bg-yellow-400 text-gray-950 font-bold';
                     else if (ev.dayOff !== true && ev.extra && ev.extra.type === 'hours') bg = 'bg-green-500 text-white font-bold';
 
                     const holiday=getHolidayForDate(thisDate);
                     daysGridHtml += `
                         <div data-date="${currentYear}-${String(monthIdx + 1).padStart(2,'0')}-${String(day).padStart(2,'0')}" class="year-day-cell h-6 w-full flex items-center justify-center text-[10px] rounded-md cursor-pointer select-none touch-manipulation hover:opacity-80 transition ${bg}" title="${holiday?holiday.name:''}">
-                            <span class="${holiday?'!text-red-600 dark:!text-red-400':''}">${day}</span>
+                            <span class="${amtPrefs().holiday&&holiday?'!text-red-600 dark:!text-red-400':''}">${day}</span>${ev.swap?.active && ev.dayOff !== true ? '<span class="text-[7px]" aria-label="Troca">⇄</span>' : ''}
                         </div>
                     `;
                 }
@@ -1365,7 +1359,7 @@ html[data-color-theme="blackMono"] .text-red-500 {
                 monthCard.innerHTML = `
                     <h4 class="font-bold text-xs uppercase tracking-wider text-amber-500 mb-2 capitalize text-center">${monthName}</h4>
                     <div class="grid grid-cols-7 gap-1 text-center text-[9px] text-gray-400 font-bold mb-1">
-                        <div>D</div><div>S</div><div>T</div><div>Q</div><div>Q</div><div>S</div><div>S</div>
+                        ${amtWeekNames().map(n=>`<div>${n}</div>`).join('')}
                     </div>
                     <div class="grid grid-cols-7 gap-1">
                         ${daysGridHtml}
@@ -1576,6 +1570,7 @@ html[data-color-theme="blackMono"] .text-red-500 {
         function openDayModal(dateObj, anchorEl = null) {
             if (!document.getElementById('settingsScreen').classList.contains('hidden')) closeConfigModal();
             selectedDateStr = formatDateKey(dateObj);
+            jumpTargetDate=selectedDateStr;amtTodayState();
             const event = eventsData[selectedDateStr] || {};
             const onDuty = isDutyDay(dateObj);
             const isScheduledDuty = isScheduledDutyDay(dateObj);
@@ -1604,6 +1599,11 @@ html[data-color-theme="blackMono"] .text-red-500 {
                 statusText.innerText = "DIA DE FOLGA";
             }
 
+            if (event.swap?.active && event.dayOff !== true) {
+                headerBg.className = 'p-5 flex items-center justify-between ' + (isRegisteredAgent(event.swap.agent) ? 'bg-orange-700 text-white' : 'bg-orange-200 text-orange-950');
+                modalBadge.innerText = 'Troca — ' + swapDayLabel(event.swap);
+                statusText.innerText = (event.swap.agent || 'Agente') + ' trabalha nesta data';
+            }
             document.getElementById('modalNoteInput').value = event.note || '';
             const swapCheck = document.getElementById('modalSwapCheck');
             const currentSwap = event.swap && event.swap.active ? event.swap : null;
@@ -1616,7 +1616,7 @@ html[data-color-theme="blackMono"] .text-red-500 {
                 document.getElementById('modalSwapDateTwoInput').value = currentSwap.otherDate || '';
             } else {
                 swapCheck.checked = false;
-                document.getElementById('modalSwapAgentOne').value = '';
+                document.getElementById('modalSwapAgentOne').value = registeredAgentName();
                 document.getElementById('modalSwapDateOneInput').value = '';
                 document.getElementById('modalSwapAgentTwo').value = '';
                 document.getElementById('modalSwapDateTwoInput').value = '';
@@ -1675,11 +1675,25 @@ html[data-color-theme="blackMono"] .text-red-500 {
             document.getElementById('dayModal').classList.add('hidden');
         }
 
+        function updateSwapSummary() {
+            const el = document.getElementById('swapSummary');
+            const a = document.getElementById('modalSwapAgentOne').value.trim(), b = document.getElementById('modalSwapAgentTwo').value.trim();
+            const d = document.getElementById('modalSwapDateOneInput').value, e = document.getElementById('modalSwapDateTwoInput').value;
+            el.replaceChildren();
+            const heading = document.createElement('strong'); heading.textContent = 'Resumo da troca'; el.append(heading);
+            for (const [name,date,other] of [[a,d,b],[b,e,a]]) {
+                const row = document.createElement('div');
+                const label = isRegisteredAgent(name) ? 'Você trabalha' : isRegisteredAgent(other) ? 'Você folga — ' + name + ' trabalha' : name + ' trabalha';
+                row.textContent = name && date ? date.split('-').reverse().join('/') + ' — ' + label : 'Preencha o agente e a data.';
+                el.append(row);
+            }
+        }
         function toggleSwapInputs() {
             const isChecked = document.getElementById('modalSwapCheck').checked;
             const fields = document.getElementById('modalSwapFields');
             if (isChecked) {
                 fields.classList.remove('hidden');
+                updateSwapSummary();
             } else {
                 fields.classList.add('hidden');
             }
@@ -1759,6 +1773,9 @@ html[data-color-theme="blackMono"] .text-red-500 {
             const dayOff = document.getElementById('modalDayOffCheck').checked;
             const previousEvent = eventsData[selectedDateStr] || {};
             const previousSwapDate = previousEvent.swap?.otherDate || '';
+            if (swapActive && normalizeAgentName(agentOne) === normalizeAgentName(agentTwo)) { alert('Informe dois agentes diferentes.'); return; }
+            if (swapActive && [dateOne,dateTwo].some(d => eventsData[d]?.swap?.active && d !== selectedDateStr && d !== previousSwapDate)) { alert('Uma das datas já pertence a outra troca. Edite ou remova essa troca primeiro.'); return; }
+            if (swapActive && [dateOne,dateTwo].some(d => eventsData[d]?.dayOff === true || (d === selectedDateStr && dayOff))) { alert('Remova a folga manual das datas da troca antes de salvar.'); return; }
 
             // Remove o par de troca anteriormente associado ao dia aberto, se houver.
             if (previousEvent.swap?.active) {
@@ -1771,7 +1788,7 @@ html[data-color-theme="blackMono"] .text-red-500 {
                 delete previousEvent.swap;
             }
             // Se alguma das novas datas já pertencia a outra troca, desliga o vínculo antigo.
-            [dateOne, dateTwo].filter(Boolean).forEach(newDate => {
+            (swapActive ? [dateOne, dateTwo] : []).filter(Boolean).forEach(newDate => {
                 const existing = eventsData[newDate];
                 if (existing?.swap?.active) {
                     const oldPartnerKey = existing.swap.otherDate;
@@ -1802,7 +1819,7 @@ html[data-color-theme="blackMono"] .text-red-500 {
                     ev.swap = {
                         active: true,
                         type: 'troca_de_plantao',
-                        role: 'working_for',
+                        role: isRegisteredAgent(agentName) ? 'working_for' : isRegisteredAgent(otherAgent) ? 'covered_by_agent' : 'third_party',
                         agent: agentName,
                         agentTwo: otherAgent,
                         otherDate,
@@ -1912,7 +1929,7 @@ html[data-color-theme="blackMono"] .text-red-500 {
             line(mode==='compare'?'RELATÓRIO — COMPARAÇÃO DE MESES':mode==='period'?'RELATÓRIO DE ESCALA — PERÍODO':'RELATÓRIO MENSAL DE ESCALA',true,10);
             let grandExtraShifts=0,grandH50=0,grandH100=0;
             for(const mk of monthKeys){const [yy,mm]=mk.split('-').map(Number),days=new Date(yy,mm,0).getDate();let duty=0,off=0,extraDays=0,extraShifts=0,swaps=countUniqueSwapsInMonth(yy,mm-1),h50=0,h100=0,dutyDates=[],offDates=[];const rows=[];
-                for(let d=1;d<=days;d++){const dt=new Date(yy,mm-1,d),key=formatDateKey(dt),ev=eventsData[key]||{},isDuty=isDutyDay(dt);if(isDuty){duty++;dutyDates.push(String(d).padStart(2,'0'));}else{off++;offDates.push(String(d).padStart(2,'0'));}if(ev.extra?.type==='hours'){extraDays++;const h=Number(ev.extra.hours)||0;if(ev.extra.rate==='100')h100+=h;else h50+=h;}if(ev.extra?.type==='shift'){extraShifts++;if(ev.extra.rate==='100')h100+=24;else h50+=24;}if(ev.note||ev.swap?.active||ev.extra?.type==='hours'||ev.extra?.type==='shift')rows.push(`${String(d).padStart(2,'0')}: ${ev.extra?.type==='hours'?'Extra '+(Number(ev.extra.hours)||0)+'h '+(ev.extra.rate||'50')+'% ':''}${ev.extra?.type==='shift'?'Plantão extra 24h ':''}${ev.swap?.active?'Troca com '+(ev.swap.agent||'agente não informado')+' ':''}${ev.note?'Obs.: '+ev.note:''}`.trim());}
+                for(let d=1;d<=days;d++){const dt=new Date(yy,mm-1,d),key=formatDateKey(dt),ev=eventsData[key]||{},isDuty=isDutyDay(dt);if(isDuty){duty++;dutyDates.push(String(d).padStart(2,'0'));}else{off++;offDates.push(String(d).padStart(2,'0'));}if(ev.extra?.type==='hours'){extraDays++;const h=Number(ev.extra.hours)||0;if(ev.extra.rate==='100')h100+=h;else h50+=h;}if(ev.extra?.type==='shift'){extraShifts++;if(ev.extra.rate==='100')h100+=24;else h50+=24;}if(ev.note||ev.swap?.active||ev.extra?.type==='hours'||ev.extra?.type==='shift')rows.push(`${String(d).padStart(2,'0')}: ${ev.extra?.type==='hours'?'Extra '+(Number(ev.extra.hours)||0)+'h '+(ev.extra.rate||'50')+'% ':''}${ev.extra?.type==='shift'?'Plantão extra 24h ':''}${ev.swap?.active?'Troca — '+swapDayLabel(ev.swap)+' — '+(ev.swap.agent||'agente não informado')+' ':''}${ev.note?'Obs.: '+ev.note:''}`.trim());}
                 grandExtraShifts+=extraShifts;grandH50+=h50;grandH100+=h100;
                 line(new Date(yy,mm-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'}).toUpperCase(),true,9);
                 if(selected('pdfOptDuty'))line(`Plantões: ${duty} dia(s) — ${dutyDates.length?dutyDates.join(', '):'nenhum'}`);if(selected('pdfOptOff'))line(`Folgas: ${off} dia(s) — ${offDates.length?offDates.join(', '):'nenhuma'}`);if(selected('pdfOptExtras'))line(`Dias com hora extra: ${extraDays} | Plantões extras 24h: ${extraShifts} | Horas 50%: ${h50}h | Horas 100%: ${h100}h`);if(selected('pdfOptSwaps'))line(`Trocas de plantão: ${swaps}`);if(selected('pdfOptDetails')&&rows.length)rows.forEach(r=>line(r,false,7));y+=1;
@@ -2244,7 +2261,7 @@ html[data-color-theme="blackMono"] .text-red-500 {
   function addFeatureScreens(){
     const app=document.getElementById('appMain');if(!app||document.getElementById('newFeaturesNav'))return;
     const nav=document.createElement('section');nav.id='newFeaturesNav';nav.className='grid grid-cols-2 gap-2';nav.innerHTML='<button type="button" onclick="openExtraArea(\'bank\')" class="rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-300 dark:border-emerald-900 px-3 py-3 font-bold text-sm"><i class="fa-solid fa-hourglass-half mr-2"></i>Banco de horas</button><button type="button" onclick="openExtraArea(\'paystub\')" class="rounded-xl border border-sky-300 bg-sky-50 text-sky-800 dark:bg-sky-950/30 dark:text-sky-300 dark:border-sky-900 px-3 py-3 font-bold text-sm"><i class="fa-solid fa-file-invoice-dollar mr-2"></i>Contracheques</button>';
-    app.insertBefore(nav,app.firstChild);
+    nav.hidden=true;nav.style.display="none";app.insertBefore(nav,app.firstChild);
     const screens=document.createElement('div');screens.innerHTML=`<main id="bankHoursScreen" class="hidden max-w-3xl mx-auto px-4 py-6 space-y-4"><div class="flex items-center justify-between"><div><h2 class="text-xl font-extrabold">Banco de horas</h2><p class="text-sm text-gray-500">Saldo calculado automaticamente pelos registros do calendário.</p></div><button onclick="closeExtraArea()" class="rounded-xl bg-amber-500 text-black px-4 py-2 font-bold">Voltar</button></div><div id="bankHoursContent" class="space-y-3"></div></main><main id="paystubScreen" class="hidden max-w-3xl mx-auto px-4 py-6 space-y-4"><div class="flex items-center justify-between"><div><h2 class="text-xl font-extrabold">Contracheques</h2><p class="text-sm text-gray-500">Seus PDFs ficam armazenados neste dispositivo.</p></div><button onclick="closeExtraArea()" class="rounded-xl bg-amber-500 text-black px-4 py-2 font-bold">Voltar</button></div><section class="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900/60 p-4 space-y-3"><h3 class="font-bold">Adicionar contracheque mensal</h3><label class="block text-sm font-semibold">Mês de referência<input id="paystubMonth" type="month" placeholder="Selecionar mês" aria-label="Selecionar mês" class="mt-1 w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 p-3 text-base"></label><label class="block text-sm font-semibold">Arquivo PDF<input id="paystubFile" type="file" accept="application/pdf,.pdf" onchange="savePaystub(this)" class="mt-1 block w-full text-sm"></label><p class="text-xs text-gray-500">Um arquivo por mês. Se enviar outro PDF para o mesmo mês, ele substituirá o anterior.</p></section><section class="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900/60 p-4 space-y-3"><h3 class="font-bold">Contracheques salvos</h3><div id="paystubList" class="space-y-2"></div></section></main>`;
     app.parentNode.insertBefore(screens,app.nextSibling);
   }
@@ -2287,7 +2304,7 @@ html[data-color-theme="blackMono"] .text-red-500 {
   function openMonthWheel(target){
     if(!target)return;monthWheelTarget=target;monthWheelItems=[];
     if(target.tagName==='SELECT')monthWheelItems=[...target.options].filter(o=>/^\d{4}-\d{2}$/.test(o.value)).map(o=>({value:o.value,label:o.textContent.trim()}));
-    else {const now=new Date();for(let i=-60;i<=60;i++){const d=new Date(now.getFullYear(),now.getMonth()+i,1),value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');monthWheelItems.push({value,label:monthLabel(value)});}}
+    else {const now=new Date();for(let i=(2012-now.getFullYear())*12-now.getMonth();i<=(now.getFullYear()+10-now.getFullYear())*12+11-now.getMonth();i++){const d=new Date(now.getFullYear(),now.getMonth()+i,1),value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');monthWheelItems.push({value,label:monthLabel(value)});}}
     if(!monthWheelItems.length){if(target.tagName==='SELECT')return;}
     const current=target.value;const now=new Date();const defaultValue=current&&/^\d{4}-\d{2}$/.test(current)?current:(now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0'));const parts=defaultValue.split('-').map(Number);monthWheelMonth=parts[1]||now.getMonth()+1;monthWheelYear=parts[0]||now.getFullYear();monthWheelSetValue();
     const years=monthWheelItems.length?Array.from(new Set(monthWheelItems.map(x=>Number(x.value.slice(0,4))))).sort((a,b)=>a-b):Array.from({length:11},(_,i)=>now.getFullYear()-5+i);
@@ -2340,7 +2357,7 @@ html[data-color-theme="blackMono"] .text-red-500 {
   const channel = new MessageChannel();
   status.textContent='Verificando recursos…';
   const timer = setTimeout(()=>{channel.port1.close();status.textContent='Sem resposta. Confira a versão e tente novamente.';},30000);
-  channel.port1.onmessage = e=>{clearTimeout(timer);channel.port1.close();const r=e.data;if(r.error || r.version!=='S5.5.1'){status.textContent='Diagnóstico indisponível nesta versão.';return;}status.textContent=r.missing.length ? 'Recursos ausentes: '+r.missing.join(', ') : r.total+' recursos presentes no cache. Confirme com um teste em modo avião.';};
+  channel.port1.onmessage = e=>{clearTimeout(timer);channel.port1.close();const r=e.data;if(r.error || r.version!=='S5.6'){status.textContent='Diagnóstico indisponível nesta versão.';return;}status.textContent=r.missing.length ? 'Recursos ausentes: '+r.missing.join(', ') : r.total+' recursos presentes no cache. Confirme com um teste em modo avião.';};
   worker.postMessage({type:'AMT_OFFLINE_CHECK',repair},[channel.port2]);
  }
  document.getElementById('amtOfflineCheck').onclick=()=>check(false);
@@ -2364,7 +2381,36 @@ const amtStore=(()=>{
  async function recoverPinOnce(){if(state.get('amt_pin_recovery_s551')!=='1'){await schedule([['amt_pin_hash',null],['amt_pin_recovery_s551','1']]);}else if(state.has('amt_pin_hash')&&!/^[a-f0-9]{64}$/.test(state.get('amt_pin_hash'))){await schedule([['amt_pin_hash',null]]);}}
  return {init,recoverPinOnce,finishBoot:()=>{booting=false;if(!pending&&!failed)document.body.inert=false;},open:()=>open(),getItem:k=>state.get(k)??null,key:i=>[...state.keys()][i]??null,get length(){return state.size;},setItem:(k,v)=>schedule([[k,String(v)]]),removeItem:k=>schedule([[k,null]]),restore:(data,pdfs)=>schedule(Object.entries(data),pdfs),reset:()=>schedule([['amt_pin_recovery_s551','1']],null,true),snapshot:async()=>{await queue;if(failed)throw new Error('Gravação não confirmada');return read();},hash:async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('')};
 })();
-(async()=>{document.body.inert=true;let phase='armazenamento';const splash=document.getElementById('amtSplash'),status=document.getElementById('amtSplashStatus');const wait=ms=>new Promise(r=>setTimeout(r,ms));let timer;try{await Promise.race([amtStore.init(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Tempo limite de inicialização excedido')),30000);})]);clearTimeout(timer);await amtStore.recoverPinOnce();phase='interface';for(const source of document.querySelectorAll('script[data-amt-app]')){const script=document.createElement('script');script.textContent=source.textContent;source.after(script);}if(typeof renderApp!=='function'||typeof window.amtBackupPDFs?.read!=='function'||amtReadyCallbacks.length!==2)throw new Error('Inicialização incompleta');for(const fn of amtReadyCallbacks)await fn();if(window.amtAppLoad)await window.amtAppLoad();for(const fn of amtLoadCallbacks)fn();await wait(Math.max(0,2500-(performance.now()-window.amtSplashStart)));if(window.amtBootUnlock){await window.amtBootUnlock();if(!splash.isConnected){document.documentElement.removeAttribute('data-amt-boot');return;}}document.documentElement.removeAttribute('data-amt-boot');splash.classList.add('amt-fade');await wait(800);splash.remove();amtStore.finishBoot();}catch(e){clearTimeout(timer);console.error(e);splash.classList.add('amt-error');status.textContent='Não foi possível iniciar o aplicativo. Feche e reabra. Não apague os dados.';alert('Não foi possível iniciar '+(phase==='armazenamento'?'o armazenamento':'a interface')+' S5.5.1. Não refaça o cadastro nem apague os dados. '+e.message);}})();
+const amtPrefDefaults={week:'mon',density:'normal',adj:false,holiday:true,holidayList:true,legend:true,today:'outline',mode:'smart',animation:true,haptic:true};
+function amtPrefs(){try{return {...amtPrefDefaults,...JSON.parse(amtStore.getItem('amt_calendar_preferences')||'{}')}}catch(e){return {...amtPrefDefaults}}}
+function amtWeekIndex(d){return (d.getDay()+(amtPrefs().week==='mon'?6:0))%7}
+function amtWeekNames(){return amtPrefs().week==='mon'?['SEG','TER','QUA','QUI','SEX','SÁB','DOM']:['DOM','SEG','TER','QUA','QUI','SEX','SÁB']}
+function amtTodayState(){const b=document.getElementById('amtToday');if(!b)return;const n=new Date();const show=currentDate.getFullYear()!==n.getFullYear()||(currentView==='month'&&currentDate.getMonth()!==n.getMonth())||(jumpTargetDate&&jumpTargetDate!==formatDateKey(n));b.classList.toggle('amt-today-hidden',!show);b.disabled=!show;b.setAttribute('aria-hidden',String(!show));}
+function amtApplyPrefs(){const p=amtPrefs(),m=document.getElementById('monthView');m.dataset.density=p.density;m.dataset.today=p.today;m.dataset.mode=p.mode;const head=m.firstElementChild;head.innerHTML=amtWeekNames().map(n=>`<div>${n}</div>`).join('');document.getElementById('holidayListSection').classList.toggle('hidden',!p.holidayList);const legend=document.getElementById('amtLegend');if(legend)legend.hidden=!p.legend;amtTodayState();}
+let amtSuppressClick=false;
+function amtMenu(open){const d=document.getElementById('amtDrawer');if(!d)return;d.classList.toggle('open',open);d.inert=!open;d.setAttribute('aria-hidden',String(!open));if(open)d.querySelector('button').focus();else document.getElementById('btnConfig').focus();}
+function amtMenuGo(which){amtMenu(false);if(which==='bank'||which==='paystub'){openExtraArea(which);return;}if(document.getElementById('bankHoursScreen'))closeExtraArea();if(which==='home'){closeConfigModal();return;}if(which==='theme'){document.getElementById('btnThemeToggle').click();return;}openConfigModal();const el=document.getElementById(which);if(el)setTimeout(()=>el.scrollIntoView({block:'start',behavior:'smooth'}),60);}
+function amtInstallCalendar(){
+ const m=document.getElementById('monthView'),g=document.getElementById('monthGrid');const legend=g.nextElementSibling;legend.id='amtLegend';for(const x of [...legend.children])if(/Hora extra (50|100)%/.test(x.textContent))x.remove();const toggle=document.createElement('button');toggle.type='button';toggle.className='amt-legend-toggle';toggle.textContent='Legenda da escala';toggle.onclick=()=>legend.hidden=!legend.hidden;legend.before(toggle);
+ const settings=document.getElementById('settingsScreen'),panel=document.createElement('section');panel.id='amtCalendarPrefs';panel.className='amt-pref-panel';panel.innerHTML='<h3>Preferências do calendário</h3><p>Personalize a exibição. Os registros e as cores da escala são preservados.</p>';
+ const fields=[['week','Primeiro dia da semana',[['mon','Segunda-feira'],['sun','Domingo']]],['density','Altura dos dias',[['compact','Compacta'],['normal','Padrão'],['large','Ampliada']]],['adj','Dias dos meses adjacentes'],['holiday','Destacar feriados'],['holidayList','Lista de feriados'],['legend','Legenda expandida'],['today','Destaque do dia atual',[['outline','Contorno'],['number','Número destacado'],['dot','Indicador circular']]],['mode','Informações nos dias',[['smart','Minimalista inteligente'],['full','Completo'],['minimal','Somente cores']]],['animation','Animação entre meses'],['haptic','Resposta tátil (quando suportada)']];
+ const sync=()=>{const p=amtPrefs();for(const [k] of fields){const e=panel.querySelector('[name='+k+']');if(e.type==='checkbox')e.checked=p[k];else e.value=p[k];}const preview=panel.querySelector('.amt-preview');preview.textContent=amtWeekNames().join('  ·  ');};
+ for(const [k,label,opts] of fields){const row=document.createElement('label');row.textContent=label;const e=document.createElement(opts?'select':'input');e.name=k;if(opts)for(const [v,t] of opts)e.add(new Option(t,v));else e.type='checkbox';e.onchange=async()=>{try{await amtStore.setItem('amt_calendar_preferences',JSON.stringify({...amtPrefs(),[k]:opts?e.value:e.checked}));sync();renderApp();}catch(err){alert('Não foi possível salvar a preferência.');sync();}};row.append(e);panel.append(row);}
+ const preview=document.createElement('p');preview.className='amt-preview';panel.append(preview);const reset=document.createElement('button');reset.textContent='Restaurar configurações padrão';reset.onclick=async()=>{await amtStore.setItem('amt_calendar_preferences',JSON.stringify(amtPrefDefaults));sync();renderApp();};panel.append(reset);settings.firstElementChild.after(panel);sync();
+ const drawer=document.createElement('div');drawer.id='amtDrawer';drawer.inert=true;drawer.setAttribute('aria-hidden','true');drawer.innerHTML='<div class="amt-shade" onclick="amtMenu(false)"></div><aside role="dialog" aria-label="Menu lateral"><div class="amt-menu-head"><strong>Escala AMT Eusébio</strong><button onclick="amtMenu(false)" aria-label="Fechar menu">✕</button></div><button onclick="amtMenuGo(\'home\')">Minha escala</button><details open><summary>Escalas e calendário</summary><button onclick="amtMenuGo(\'amtCalendarPrefs\')">Preferências do calendário</button><button onclick="amtMenuGo(\'monthlyScaleMonth\')">Configuração mensal da escala</button><button onclick="amtMenuGo(\'customScaleType\')">Configuração personalizada</button><button onclick="amtMenuGo(\'clearScaleMonth\')">Gerenciar escalas salvas</button></details><details><summary>Financeiro</summary><button onclick="amtMenuGo(\'bank\')">Banco de horas</button><button onclick="amtMenuGo(\'paystub\')">Contracheques</button></details><details><summary>Personalização</summary><button onclick="amtMenuGo(\'theme\')">Temas</button></details><details><summary>Relatórios PDF</summary><button onclick="amtMenuGo(\'settingsPdfMount\')">Gerar relatório</button></details><details><summary>Segurança e backup</summary><button onclick="amtMenuGo(\'settingsPinMount\')">Proteção por PIN</button><button onclick="amtMenuGo(\'settingsBackupMount\')">Backup e restauração</button></details><button onclick="amtMenuGo(\'settingsScreen\')">Todas as configurações e cadastro</button><small>Saraiva TECH · S5.6</small></aside>';document.body.append(drawer);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('open'))amtMenu(false)});
+ const label=document.getElementById('currentPeriodLabel');label.tabIndex=0;label.setAttribute('role','button');label.setAttribute('aria-label','Selecionar mês ou ano');label.onclick=()=>{const d=document.createElement('dialog');d.className='amt-period-dialog';const year=document.createElement('select'),month=document.createElement('select');for(let y=2012;y<=new Date().getFullYear()+10;y++)year.add(new Option(y,y));for(let i=0;i<12;i++)month.add(new Option(new Date(2026,i,1).toLocaleDateString('pt-BR',{month:'long'}),i));year.value=currentDate.getFullYear();month.value=currentDate.getMonth();d.innerHTML='<h3>Selecionar período</h3>';if(currentView==='month')d.append(month);d.append(year);const cancel=document.createElement('button'),apply=document.createElement('button');cancel.textContent='Cancelar';apply.textContent='Aplicar';cancel.onclick=()=>d.close();apply.onclick=()=>{currentDate=new Date(+year.value,currentView==='month'?+month.value:0,1);jumpTargetDate='';d.close();renderApp();};d.append(cancel,apply);d.onclose=()=>d.remove();document.body.append(d);d.showModal();};label.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();label.click();}};
+ // Adjacent month is rendered with the same cell factory, not a screenshot.
+ let start=null,side=null,dx=0,busy=false;const viewport=document.createElement('div');viewport.className='amt-swipe-viewport';g.before(viewport);viewport.append(g);
+ function cleanup(){g.style.transform='';g.style.transition='';side?.remove();side=null;start=null;dx=0;busy=false;setTimeout(()=>amtSuppressClick=false,80);}
+ function neighbor(dir){const d=new Date(currentDate.getFullYear(),currentDate.getMonth()+dir,1),n=document.createElement('div');n.className=g.className+' amt-neighbor';n.style.left=dir*100+'%';const first=amtWeekIndex(d),days=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();for(let i=0;i<Math.ceil((first+days)/7)*7;i++){const day=new Date(d.getFullYear(),d.getMonth(),i-first+1);n.append(createDayCell(day,day.getMonth()!==d.getMonth(),formatDateKey(day)===formatDateKey(new Date())));}viewport.append(n);return n;}
+ viewport.addEventListener('pointerdown',e=>{if(busy||!e.isPrimary||e.button!==0)return;start={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId,dir:0};});
+ viewport.addEventListener('pointermove',e=>{if(!start||busy||e.pointerId!==start.id)return;const x=e.clientX-start.x,y=e.clientY-start.y;if(!start.dir){if(Math.abs(y)>12&&Math.abs(y)>Math.abs(x)){start=null;return;}if(Math.abs(x)<12||Math.abs(x)<Math.abs(y)*1.3)return;start.dir=x<0?1:-1;amtSuppressClick=true;viewport.setPointerCapture(e.pointerId);side=neighbor(start.dir);}dx=Math.max(-viewport.clientWidth,Math.min(viewport.clientWidth,x));if(dx*start.dir>0)dx=0;if(amtPrefs().animation&&!matchMedia('(prefers-reduced-motion: reduce)').matches){g.style.transform=`translateX(${dx}px)`;side.style.transform=`translateX(${dx}px)`;}});
+ function end(e,cancel=false){if(!start||busy)return;if(!start.dir){start=null;return;}busy=true;const dir=start.dir,w=viewport.clientWidth,commit=!cancel&&(Math.abs(dx)>w*.25||(Math.abs(dx)>35&&Math.abs(dx)/(performance.now()-start.t)>.45));const animate=amtPrefs().animation&&!matchMedia('(prefers-reduced-motion: reduce)').matches;const finish=()=>{if(commit){jumpTargetDate='';navigateDate(dir);if(amtPrefs().haptic)navigator.vibrate?.(8);}cleanup();};if(!animate){finish();return;}g.style.transition=side.style.transition='transform 400ms cubic-bezier(.2,.8,.2,1)';g.style.transform=side.style.transform=`translateX(${commit?-dir*w:0}px)`;setTimeout(finish,410);}
+ viewport.addEventListener('pointerup',e=>end(e));viewport.addEventListener('pointercancel',e=>end(e,true));viewport.addEventListener('click',e=>{if(amtSuppressClick){e.preventDefault();e.stopImmediatePropagation();}},true);
+ amtApplyPrefs();
+}
+
+(async()=>{document.body.inert=true;let phase='armazenamento';const splash=document.getElementById('amtSplash'),status=document.getElementById('amtSplashStatus');const wait=ms=>new Promise(r=>setTimeout(r,ms));let timer;try{await Promise.race([amtStore.init(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Tempo limite de inicialização excedido')),30000);})]);clearTimeout(timer);await amtStore.recoverPinOnce();phase='interface';for(const source of document.querySelectorAll('script[data-amt-app]')){const script=document.createElement('script');script.textContent=source.textContent;source.after(script);}if(typeof renderApp!=='function'||typeof window.amtBackupPDFs?.read!=='function'||amtReadyCallbacks.length!==2)throw new Error('Inicialização incompleta');for(const fn of amtReadyCallbacks)await fn();if(window.amtAppLoad)await window.amtAppLoad();for(const fn of amtLoadCallbacks)fn();amtInstallCalendar();await wait(Math.max(0,2500-(performance.now()-window.amtSplashStart)));if(window.amtBootUnlock){await window.amtBootUnlock();if(!splash.isConnected){document.documentElement.removeAttribute('data-amt-boot');return;}}document.documentElement.removeAttribute('data-amt-boot');splash.classList.add('amt-fade');await wait(800);splash.remove();amtStore.finishBoot();}catch(e){clearTimeout(timer);console.error(e);splash.classList.add('amt-error');status.textContent='Não foi possível iniciar o aplicativo. Feche e reabra. Não apague os dados.';alert('Não foi possível iniciar '+(phase==='armazenamento'?'o armazenamento':'a interface')+' S5.6. Não refaça o cadastro nem apague os dados. '+e.message);}})();
 
 </script>
 </body>
